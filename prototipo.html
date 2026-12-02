@@ -10,26 +10,26 @@
 [hidden] { display: none !important; }
 /* Layout: uma coluna estreita; a resposta ocupa o lugar do formulário, logo abaixo do botão */
 :root {
-  --bg: #ffffff; --surface: #ffffff; --fg: #4a3227; --muted: #6e5a4f;
-  --line: #d6d0cb; --accent: #2a52be; --accent-fg: #ffffff;
-  --ok-bg: #e3f3e8; --ok-fg: #14532d; --ok-line: #2f7d4a;
-  --err: #9b2335; --notice-bg: #f6eec3; --notice-fg: #4a3227;
-  --brand-red: #9b2335;
+  --bg: #eef3f8; --surface: #ffffff; --fg: #1a0905; --muted: #5a4a44;
+  --line: #b9cbdb; --accent: #72262c; --accent-fg: #ffffff;
+  --ok-bg: #dce7f1; --ok-fg: #1a0905; --ok-line: #94b1c8;
+  --err: #9b1c2c; --notice-bg: #e3dfce; --notice-fg: #1a0905;
+  --brand-red: #72262c; --pill: #72262c;
   --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #21160f; --surface: #2e2018; --fg: #f4ecd6; --muted: #cdbba6;
-  --line: #4d3a2e; --accent: #86a2f0; --accent-fg: #0f1a3a;
-  --ok-bg: #123321; --ok-fg: #bfeccd; --ok-line: #4fb874;
-  --err: #ff9aa6; --notice-bg: #3d3416; --notice-fg: #f6eec3;
-  --brand-red: #ff9aa6; color-scheme: dark } }
+  --bg: #1a0905; --surface: #2a1411; --fg: #e3dfce; --muted: #c3b9a8;
+  --line: #4d302b; --accent: #94b1c8; --accent-fg: #1a0905;
+  --ok-bg: #22303b; --ok-fg: #e3dfce; --ok-line: #94b1c8;
+  --err: #ff9aa6; --notice-bg: #3a2622; --notice-fg: #e3dfce;
+  --brand-red: #d89aa0; --pill: #94b1c8; color-scheme: dark } }
 :root[data-theme="dark"] {
-  --bg: #21160f; --surface: #2e2018; --fg: #f4ecd6; --muted: #cdbba6;
-  --line: #4d3a2e; --accent: #86a2f0; --accent-fg: #0f1a3a;
-  --ok-bg: #123321; --ok-fg: #bfeccd; --ok-line: #4fb874;
-  --err: #ff9aa6; --notice-bg: #3d3416; --notice-fg: #f6eec3;
-  --brand-red: #ff9aa6; color-scheme: dark }
+  --bg: #1a0905; --surface: #2a1411; --fg: #e3dfce; --muted: #c3b9a8;
+  --line: #4d302b; --accent: #94b1c8; --accent-fg: #1a0905;
+  --ok-bg: #22303b; --ok-fg: #e3dfce; --ok-line: #94b1c8;
+  --err: #ff9aa6; --notice-bg: #3a2622; --notice-fg: #e3dfce;
+  --brand-red: #d89aa0; --pill: #94b1c8; color-scheme: dark }
 body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 1rem; line-height: 1.55;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.5rem 3rem; }
 .wrap { max-width: 36rem; margin: 0 auto; display: grid; gap: 1.25rem; }
@@ -53,7 +53,7 @@ button.secondary { background: transparent; color: var(--accent); border: 2px so
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .result { border: 2px solid var(--ok-line); background: var(--ok-bg); color: var(--ok-fg); border-radius: .75rem; padding: 1.25rem; display: grid; gap: .9rem; }
 .result h2 { color: var(--ok-fg); }
-.status { display: inline-block; font-weight: 700; background: var(--ok-line); color: #ffffff; border-radius: 999px; padding: .2rem .75rem; font-size: .95rem; justify-self: start; }
+.status { display: inline-block; font-weight: 700; background: var(--pill); color: var(--accent-fg); border-radius: 999px; padding: .2rem .75rem; font-size: .95rem; justify-self: start; }
 .result dl { margin: 0; display: grid; gap: .6rem; }
 .result dt { font-weight: 700; }
 .result dd { margin: 0; }
@@ -111,7 +111,7 @@ body.show-ca [data-ca]::before { content: attr(data-ca); display: inline-block; 
 
   <section id="resposta" class="result" hidden data-ca="CA4 · lida sozinha, responde status e horário" aria-labelledby="resposta-titulo">
     <h2 id="resposta-titulo" tabindex="-1">Inscrição recebida</h2>
-    <span class="status" id="status-vaga" data-ca="CA1 · status da vaga">Sua vaga está garantida</span>
+    <span class="status" id="status-vaga" data-ca="CA1 · status da vaga">✓ Sua vaga está garantida</span>
     <dl>
       <div><dt>Quando é a oficina</dt><dd id="quando" data-ca="CA2 · data e horário">Sábado, 12/12/2026, das 14h às 16h (horário de Brasília)</dd></div>
       <div><dt>Próximo passo</dt><dd id="proximo" data-ca="CA3 · próximo passo, canal e prazo">Você receberá o link da sala online no e-mail <strong id="email-eco"></strong> até sexta-feira, 11/12, às 18h. Não precisa fazer mais nada agora.</dd></div>
