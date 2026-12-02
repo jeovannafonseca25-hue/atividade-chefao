@@ -116,7 +116,7 @@ body.show-ca [data-ca]::before { content: attr(data-ca); display: inline-block; 
     <span class="status" id="status-vaga" data-ca="CA1 · status da vaga">✓ Sua vaga está garantida</span>
     <dl>
       <div><dt>Quando é a oficina</dt><dd id="quando" data-ca="CA2 · data e horário">Sábado, 12/12/2026, das 14h às 16h (horário de Brasília)</dd></div>
-      <div><dt>Próximo passo</dt><dd id="proximo" data-ca="CA3 · próximo passo, canal e prazo">Você receberá o link da sala online no e-mail <strong id="email-eco"></strong> até sexta-feira, 11/12, às 18h. Não precisa fazer mais nada agora.</dd></div>
+      <div><dt>Próximo passo</dt><dd id="proximo" data-ca="CA3 · próximo passo, canal e prazo"><strong>Até sexta-feira, 11/12, às 18h</strong>, você receberá o link da sala online no e-mail <strong id="email-eco"></strong>. Não precisa fazer mais nada agora.</dd></div>
     </dl>
     <button type="button" class="secondary" id="nova">Fazer outra inscrição de teste</button>
   </section>
@@ -153,12 +153,13 @@ form.addEventListener('submit', e => {
   form.hidden = true;
   const antiga = document.querySelector('input[name=versao]:checked').value === 'antiga';
   (antiga ? document.getElementById('antiga') : resposta).hidden = false;
+  document.querySelector('main > header').hidden = antiga;
   document.getElementById(antiga ? 'antiga-titulo' : 'resposta-titulo').focus();
 });
 const reiniciar = () => {
   form.reset();
   for (const c of Object.values(campos)) { c.erro.hidden = true; c.el.removeAttribute('aria-invalid'); }
-  resposta.hidden = true; document.getElementById('antiga').hidden = true; form.hidden = false; campos.nome.el.focus();
+  resposta.hidden = true; document.getElementById('antiga').hidden = true; document.querySelector('main > header').hidden = false; form.hidden = false; campos.nome.el.focus();
 };
 document.getElementById('nova').addEventListener('click', reiniciar);
 document.getElementById('nova-antiga').addEventListener('click', reiniciar);
