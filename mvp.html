@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>Inscrição na Oficina de HTML</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<style>
+[hidden] { display: none !important; }
+/* Layout: uma coluna estreita; a resposta ocupa o lugar do formulário, logo abaixo do botão */
+:root {
+  --bg: #f3f6f6; --surface: #ffffff; --fg: #142325; --muted: #4a5d60;
+  --line: #c9d5d6; --accent: #0b6b70; --accent-fg: #ffffff;
+  --ok-bg: #e3f3e8; --ok-fg: #14532d; --ok-line: #2f8a4e;
+  --err: #a1261b; --notice-bg: #fff6d9; --notice-fg: #5a4300;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1a1b; --surface: #172526; --fg: #e6efef; --muted: #a9bcbe;
+  --line: #2f4447; --accent: #5cc3c8; --accent-fg: #062325;
+  --ok-bg: #123321; --ok-fg: #bfeccd; --ok-line: #4fb874;
+  --err: #ff9b8f; --notice-bg: #3a3112; --notice-fg: #f5e3a6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1a1b; --surface: #172526; --fg: #e6efef; --muted: #a9bcbe;
+  --line: #2f4447; --accent: #5cc3c8; --accent-fg: #062325;
+  --ok-bg: #123321; --ok-fg: #bfeccd; --ok-line: #4fb874;
+  --err: #ff9b8f; --notice-bg: #3a3112; --notice-fg: #f5e3a6; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 1rem; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.5rem 3rem; }
+.wrap { max-width: 36rem; margin: 0 auto; display: grid; gap: 1.25rem; }
+.demo { background: var(--notice-bg); color: var(--notice-fg); border-radius: .5rem; padding: .6rem .9rem; font-size: .9rem; }
+h1, h2 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.35rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; color: var(--muted); margin: 0 0 .35rem; font-weight: 700; }
+.facts { margin: .75rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 700; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; display: grid; gap: 1rem; }
+.field { display: grid; gap: .3rem; }
+label { font-weight: 700; }
+.hint { color: var(--muted); font-size: .9rem; }
+input { font: inherit; color: var(--fg); background: var(--bg); border: 2px solid var(--line); border-radius: .5rem; padding: .6rem .7rem; width: 100%; box-sizing: border-box; }
+input[aria-invalid="true"] { border-color: var(--err); }
+.error { color: var(--err); font-weight: 700; font-size: .95rem; }
+button { font: inherit; font-weight: 700; border: 0; border-radius: .5rem; padding: .75rem 1.1rem; cursor: pointer; background: var(--accent); color: var(--accent-fg); justify-self: start; }
+button.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.result { border: 2px solid var(--ok-line); background: var(--ok-bg); color: var(--ok-fg); border-radius: .75rem; padding: 1.25rem; display: grid; gap: .9rem; }
+.result h2 { color: var(--ok-fg); }
+.status { display: inline-block; font-weight: 700; background: var(--ok-line); color: #ffffff; border-radius: 999px; padding: .2rem .75rem; font-size: .95rem; justify-self: start; }
+.result dl { margin: 0; display: grid; gap: .6rem; }
+.result dt { font-weight: 700; }
+.result dd { margin: 0; }
+.footer { color: var(--muted); font-size: .85rem; }
+@media (prefers-reduced-motion: no-preference) { .result { animation: in .25s ease-out; } @keyframes in { from { transform: translateY(4px); } } }
+</style>
+
+</head>
+<body>
+<main class="wrap">
+  <p class="demo" role="note"><strong>Demonstração com dados fictícios.</strong> Nada do que você digitar é enviado ou guardado.</p>
+
+  <header>
+    <p class="eyebrow">Oficina gratuita · online</p>
+    <h1>Primeiros passos em HTML</h1>
+    <dl class="facts">
+      <dt>Data</dt><dd>Sábado, 12/12/2026</dd>
+      <dt>Horário</dt><dd>14h às 16h (horário de Brasília)</dd>
+      <dt>Vagas</dt><dd>30</dd>
+    </dl>
+  </header>
+
+  <form id="form" class="card" novalidate aria-labelledby="form-title">
+    <h2 id="form-title">Faça sua inscrição</h2>
+    <div class="field">
+      <label for="nome">Nome</label>
+      <input id="nome" name="nome" autocomplete="off" aria-describedby="nome-erro">
+      <span id="nome-erro" class="error" hidden></span>
+    </div>
+    <div class="field">
+      <label for="email">E-mail</label>
+      <span id="email-dica" class="hint">O link da sala online será enviado para este e-mail.</span>
+      <input id="email" name="email" type="email" autocomplete="off" aria-describedby="email-dica email-erro">
+      <span id="email-erro" class="error" hidden></span>
+    </div>
+    <button type="submit" id="enviar">Enviar inscrição</button>
+  </form>
+
+  <section id="resposta" class="result" hidden aria-labelledby="resposta-titulo">
+    <h2 id="resposta-titulo" tabindex="-1">Inscrição recebida</h2>
+    <span class="status" id="status-vaga">Sua vaga está garantida</span>
+    <dl>
+      <div><dt>Quando é a oficina</dt><dd id="quando">Sábado, 12/12/2026, das 14h às 16h (horário de Brasília)</dd></div>
+      <div><dt>Próximo passo</dt><dd id="proximo">Você receberá o link da sala online no e-mail <strong id="email-eco"></strong> até sexta-feira, 11/12, às 18h. Não precisa fazer mais nada agora.</dd></div>
+    </dl>
+    <button type="button" class="secondary" id="nova">Fazer outra inscrição de teste</button>
+  </section>
+
+  <p class="footer">Página de demonstração para atividade acadêmica. Oficina, datas e dados são fictícios.</p>
+</main>
+
+<script>
+const form = document.getElementById('form');
+const resposta = document.getElementById('resposta');
+const campos = {
+  nome: { el: document.getElementById('nome'), erro: document.getElementById('nome-erro'),
+    validar: v => v.trim() ? '' : 'Preencha o campo Nome.' },
+  email: { el: document.getElementById('email'), erro: document.getElementById('email-erro'),
+    validar: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Digite um e-mail válido no campo E-mail, por exemplo: nome@exemplo.com.' }
+};
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  let primeiroErro = null;
+  for (const c of Object.values(campos)) {
+    const msg = c.validar(c.el.value);
+    c.erro.textContent = msg; c.erro.hidden = !msg;
+    c.el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (msg && !primeiroErro) primeiroErro = c.el;
+  }
+  if (primeiroErro) { primeiroErro.focus(); return; }
+  document.getElementById('email-eco').textContent = campos.email.el.value.trim();
+  form.hidden = true;
+  resposta.hidden = false;
+  document.getElementById('resposta-titulo').focus();
+});
+document.getElementById('nova').addEventListener('click', () => {
+  form.reset();
+  for (const c of Object.values(campos)) { c.erro.hidden = true; c.el.removeAttribute('aria-invalid'); }
+  resposta.hidden = true; form.hidden = false; campos.nome.el.focus();
+});
+</script>
+</body>
+</html>
